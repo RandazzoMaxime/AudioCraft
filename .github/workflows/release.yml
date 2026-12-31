@@ -271,6 +271,11 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: flathub/shared-modules
+          ref: 34add58f536223b780a3c9f077980cdaa51fc81f
+          path: dist/linux/shared-modules
       - uses: actions/download-artifact@v4
         with:
           name: prowave-linux-x86_64

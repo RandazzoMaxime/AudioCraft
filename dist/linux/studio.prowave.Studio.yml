@@ -23,6 +23,9 @@ finish-args:
   # the file manager passes plain paths.
   - --filesystem=home
 modules:
+  # The runtime has no lilv (LV2 hosting). Needs https://github.com/flathub/shared-modules
+  # checked out in dist/linux/shared-modules.
+  - shared-modules/linux-audio/lilv.json
   - name: prowave
     buildsystem: simple
     build-commands:
