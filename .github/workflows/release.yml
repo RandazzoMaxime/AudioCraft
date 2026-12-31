@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pkg-config libasound2-dev liblilv-dev libxkbcommon-dev libwayland-dev \
-            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-x11-dev libfontconfig1-dev
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-x11-dev libfontconfig1-dev libdbus-1-dev
       - uses: dtolnay/rust-toolchain@1.100.1
       - uses: Swatinem/rust-cache@v2
       - name: Build
@@ -271,6 +271,11 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: flathub/shared-modules
+          ref: 34add58f536223b780a3c9f077980cdaa51fc81f
+          path: dist/linux/shared-modules
       - uses: actions/download-artifact@v4
         with:
           name: prowave-linux-x86_64

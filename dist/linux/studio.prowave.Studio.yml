@@ -8,6 +8,9 @@ runtime: org.freedesktop.Platform
 runtime-version: '24.08'
 sdk: org.freedesktop.Sdk
 command: prowave
+# Older flatpak-builder lets Meson pick a multiarch libdir, where the next module does not look.
+build-options:
+  libdir: /app/lib
 finish-args:
   - --share=ipc
   # The update check and download talk to GitHub; without this the sandbox has no DNS.
@@ -23,6 +26,9 @@ finish-args:
   # the file manager passes plain paths.
   - --filesystem=home
 modules:
+  # The runtime has no lilv (LV2 hosting). Needs https://github.com/flathub/shared-modules
+  # checked out in dist/linux/shared-modules.
+  - shared-modules/linux-audio/lilv.json
   - name: prowave
     buildsystem: simple
     build-commands:

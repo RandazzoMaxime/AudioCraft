@@ -1,33 +1,29 @@
 <p align="center"><img src="docs/logo.png" alt="Pro Wave logo" width="160"></p>
 
-<h1 align="center">Pro Wave</h1>
+<h1 align="center">AudioCraft</h1>
 
-<p align="center"><b>An open-source music production app in pure Rust, with the look and workflow of Logic Pro.</b></p>
+<p align="center"><b>Make music on Linux, Windows and macOS with a free, open-source DAW inspired by Logic Pro.</b></p>
 
-<p align="center">Tracks, MIDI and audio, a Piano Roll, a Mixer with real effects and automation, and a lock-free real-time engine. Drawn with GPUI, played through cpal: no Electron, no JUCE.</p>
+<p align="center">Record, arrange, edit and mix in one native app written in pure Rust: MIDI and audio tracks, a Piano Roll, a Mixer with real effects and automation, and a lock-free real-time engine. No Electron, no JUCE.</p>
 
 <p align="center">
-  <a href="https://github.com/fabox-os/Pro-Wave/actions"><img src="https://img.shields.io/github/actions/workflow/status/fabox-os/Pro-Wave/ci.yml?branch=main&label=CI" alt="CI"></a>
-  <a href="https://github.com/fabox-os/Pro-Wave/releases"><img src="https://img.shields.io/github/v/release/fabox-os/Pro-Wave?include_prereleases&label=release" alt="release"></a>
+  <a href="https://github.com/RandazzoMaxime/AudioCraft/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RandazzoMaxime/AudioCraft/ci.yml?branch=main&label=CI" alt="CI"></a>
+  <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-informational" alt="Linux, Windows, macOS">
   <img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="license GPL-3.0">
-  <img src="https://img.shields.io/badge/rust-stable-orange" alt="rust">
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen" alt="PRs welcome">
 </p>
 
 <p align="center">
-  <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives"></a>
-</p>
-
-<p align="center">
-  <a href="https://fabox-os.github.io/Pro-Wave/">Website</a> •
-  <a href="#downloads">Download</a> •
   <a href="#features">Features</a> •
+  <a href="#downloads">Download</a> •
   <a href="#building">Build from source</a> •
-  <a href="#workspace">Architecture</a> •
   <a href="ROADMAP.md">Roadmap</a> •
-  <a href="AGENTS.md">Contributing</a>
+  <a href="#contributing">Contribute</a>
 </p>
 
-> 📌 **Project Status:** ProWave is currently in low-maintenance mode. Core development is on pause, but the project remains fully open-source. Community contributions, pull requests, and forks are warmly welcomed!
+AudioCraft is a fork of [ProWave](https://github.com/fabox-os/Pro-Wave) that evolves independently
+(forked in December 2026). The app inside is still called Pro Wave.
+**Contributions are welcome**, from a typo fix to a whole instrument: see [Contributing](#contributing).
 
 ![Pro Wave: Tracks area with MIDI and audio regions, the Library, inspector and Mixer](docs/screenshots/tracks-and-mixer.webp)
 
@@ -85,8 +81,10 @@ Pro Wave does a lot, and aims to do it the way Logic Pro does. It is a full DAW:
 
 ## Downloads
 
-Get the latest build from the [Releases page](https://github.com/fabox-os/Pro-Wave/releases)
-(each version is a pre-release while Pro Wave is in early development):
+AudioCraft has no release yet: [build it from source](#building), or take the binaries from the
+latest [CI run on `main`](https://github.com/RandazzoMaxime/AudioCraft/actions/workflows/ci.yml?query=branch%3Amain)
+(GitHub sign-in needed). Releases will appear on the
+[Releases page](https://github.com/RandazzoMaxime/AudioCraft/releases) with these files:
 
 | System | File |
 |---|---|
@@ -132,7 +130,7 @@ Rust stable is required. On Linux, install the development files of ALSA and lil
 | Arch, Manjaro, EndeavourOS | `alsa-lib lilv pkgconf` |
 
 The interface (GPUI) also needs the development files of xkbcommon (with its X11 part), Wayland
-and fontconfig: `libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev` on
+and fontconfig, plus D-Bus: `libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev libdbus-1-dev` on
 Debian and Ubuntu. On macOS the build needs Xcode's Metal compiler (the program runs on macOS
 12 or newer); on Windows the Windows SDK's `rc.exe` and `fxc.exe`.
 
@@ -193,10 +191,18 @@ from a build there is welcome.
 | [`GARAGEBAND-FORMAT-SPEC.md`](GARAGEBAND-FORMAT-SPEC.md) | Notes for reading GarageBand `.band` projects (plan for issue #35) |
 | [`SECURITY.md`](SECURITY.md) | Reporting security problems |
 
-## Pro Wave derived forks
+## Contributing
 
-Projects that grew out of Pro Wave and are developed on their own are listed in
-[`DERIVED-FORKS.md`](DERIVED-FORKS.md).
+AudioCraft is open to everyone, and you do not need to be an audio expert to help:
+
+- **Try it** on your computer and report what breaks, especially on Linux and macOS hardware.
+- **Pick an item** from the [`ROADMAP.md`](ROADMAP.md): instruments, effects, editors, importers.
+- **Open a pull request.** Fork, branch, run `cargo xtask check`, and send it. Small ones are welcome.
+
+[`AGENTS.md`](AGENTS.md) explains who owns which crate and the rules of the audio thread.
+Continuous integration checks every pull request on Linux, Windows and macOS.
+
+If AudioCraft is useful to you, a star helps others find it.
 
 ## License
 
