@@ -130,7 +130,7 @@ Rust stable is required. On Linux, install the development files of ALSA and lil
 | Arch, Manjaro, EndeavourOS | `alsa-lib lilv pkgconf` |
 
 The interface (GPUI) also needs the development files of xkbcommon (with its X11 part), Wayland
-and fontconfig: `libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev` on
+and fontconfig, plus D-Bus: `libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev libdbus-1-dev` on
 Debian and Ubuntu. On macOS the build needs Xcode's Metal compiler (the program runs on macOS
 12 or newer); on Windows the Windows SDK's `rc.exe` and `fxc.exe`.
 
