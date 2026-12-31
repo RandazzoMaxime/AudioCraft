@@ -8,6 +8,9 @@ runtime: org.freedesktop.Platform
 runtime-version: '24.08'
 sdk: org.freedesktop.Sdk
 command: prowave
+# Older flatpak-builder lets Meson pick a multiarch libdir, where the next module does not look.
+build-options:
+  libdir: /app/lib
 finish-args:
   - --share=ipc
   # The update check and download talk to GitHub; without this the sandbox has no DNS.
