@@ -1,5 +1,3 @@
-<p align="center"><img src="docs/logo.png" alt="Pro Wave logo" width="160"></p>
-
 <h1 align="center">AudioCraft</h1>
 
 <p align="center"><b>Make music on Linux, Windows and macOS with a free, open-source DAW inspired by Logic Pro.</b></p>
